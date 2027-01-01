@@ -1,91 +1,174 @@
 # Flight Booking Backend API
 
-A RESTful backend application built using FastAPI and PostgreSQL to manage users, flights, bookings, and reservations.
+A RESTful backend application built using **Python, FastAPI, and PostgreSQL** to manage users, flights, bookings, and reservations.
+
+This project demonstrates practical backend engineering concepts, including REST API development, JWT authentication, role-based access control, database management, transaction handling, automated testing, and Docker containerization.
+
+## Live Deployment
+
+**Live Backend API:**  
+https://flight-booking-backend-cc6e.onrender.com
+
+**Swagger API Documentation:**  
+https://flight-booking-backend-cc6e.onrender.com/docs
+
+**ReDoc Documentation:**  
+https://flight-booking-backend-cc6e.onrender.com/redoc
 
 ## Tech Stack
 
-- Python
-- FastAPI
-- PostgreSQL
-- SQLAlchemy ORM
-- JWT Authentication
-- Docker
-- Pytest
-- Alembic
-- pg8000
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| FastAPI | REST API development |
+| PostgreSQL | Relational database |
+| SQLAlchemy ORM | Database operations |
+| JWT | Authentication |
+| Alembic | Database migrations |
+| pg8000 | PostgreSQL driver |
+| Pytest | Automated testing |
+| Docker | Application containerization |
+| Render | Backend deployment |
+| Git & GitHub | Version control |
 
 ## Features
 
-- User registration and login
-- JWT-based authentication
-- Role-based access control (RBAC)
-- Flight creation and management
-- Flight booking and cancellation
-- Seat availability management
-- Automatic seat restoration after cancellation
-- PostgreSQL database integration
-- SQLAlchemy ORM
-- Automated API testing
-- Dockerized application
-- API documentation using Swagger UI
+### 1. User Authentication
+- User registration and login.
+- JWT-based authentication.
+- Secure password hashing.
+- Protected API endpoints.
+- Role-based access control.
+
+### 2. Flight Management
+- Create new flights (Admin only).
+- View all available flights.
+- Search and filter flights.
+- Retrieve flight details by ID.
+- Update flight information (Admin only).
+- Delete flights (Admin only).
+
+### 3. Booking Management
+- Book available flights.
+- Automatically calculate total booking price.
+- Validate seat availability before booking.
+- View personal booking history.
+- Retrieve booking details.
+- Cancel bookings.
+- Automatically restore seats after cancellation.
+
+### 4. Database Management
+- PostgreSQL database integration.
+- SQLAlchemy ORM.
+- Database transactions.
+- Rollback handling.
+- Row-level locking for concurrent booking protection.
+
+### 5. Testing and Deployment
+- Automated API testing using Pytest.
+- Dockerized application.
+- Swagger API documentation.
+- Live deployment using Render.
+
+## Role-Based Access Control
+
+| Functionality | Admin | User |
+|---|---|---|
+| Register account | No special role assignment | Yes |
+| Login | Yes | Yes |
+| Create flights | Yes | No |
+| View flights | Yes | Yes |
+| Search flights | Yes | Yes |
+| Update flights | Yes | No |
+| Delete flights | Yes | No |
+| Book flights | Yes | Yes |
+| View own bookings | Yes | Yes |
+| Cancel own bookings | Yes | Yes |
+
+**Note:** Administrative flight management endpoints are protected using role-based authorization. Users can access and manage their own bookings.
 
 ## Project Structure
 
 ```text
 flight_booking/
+│
 ├── app/
+│   ├── models/
+│   ├── routers/
+│   ├── schemas/
+│   ├── services/
+│   ├── database.py
+│   └── main.py
+│
 ├── tests/
+│
 ├── Dockerfile
-├── requirements.txt
 ├── .dockerignore
+├── requirements.txt
 ├── create_admin.py
 └── test_concurrency.py
 ```
 
-## Installation
+## Installation and Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/aakashpardeshi1342005-crypto/flight-booking-backend.git
+
 cd flight-booking-backend
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### 3. Activate the virtual environment
+### 3. Activate the Virtual Environment
 
-Windows PowerShell:
+**Windows PowerShell:**
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-### 4. Install dependencies
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Configure environment variables
+### 5. Configure Environment Variables
 
-Configure the required environment variables for your database connection and JWT authentication.
+Create a `.env` file in the project root.
 
-Keep your actual `.env` files, database passwords, and secret keys private. Never commit credentials to GitHub.
+Configure your PostgreSQL database URL and JWT secret key:
 
-## Run the Application
+```env
+DATABASE_URL=your_postgresql_database_url
+SECRET_KEY=your_secure_secret_key
+```
+
+Use your own database credentials and a securely generated secret key.
+
+**Security:** Never upload `.env` files, database passwords, or secret keys to GitHub.
+
+### 6. Run the Application
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
+The application will be available at:
+
+```text
+http://127.0.0.1:8000
+```
+
 ## API Documentation
 
-After starting the application, open:
+After running the application, open:
 
 **Swagger UI:**  
 http://localhost:8000/docs
@@ -93,7 +176,9 @@ http://localhost:8000/docs
 **ReDoc:**  
 http://localhost:8000/redoc
 
-## Run Tests
+## Run Automated Tests
+
+Execute the test suite:
 
 ```bash
 python -m pytest tests -v
@@ -101,21 +186,23 @@ python -m pytest tests -v
 
 ## Docker Setup
 
-Configure the required variables in your local `.env.docker` file.
+### 1. Configure Environment Variables
 
-Build and start the application:
+Create the required `.env.docker` file and configure your database and authentication settings.
+
+### 2. Build and Start the Application
 
 ```bash
 docker compose --env-file .env.docker up --build -d
 ```
 
-Check running containers:
+### 3. Check Running Containers
 
 ```bash
 docker compose --env-file .env.docker ps
 ```
 
-Stop containers:
+### 4. Stop Containers
 
 ```bash
 docker compose --env-file .env.docker down
@@ -123,39 +210,70 @@ docker compose --env-file .env.docker down
 
 ## Authentication and Authorization
 
-The API uses JWT-based authentication to protect endpoints and role-based access control to manage administrative operations.
+The application uses JWT-based authentication to protect private endpoints.
 
-## Author
+Users must register and log in before accessing booking-related operations.
 
-**Aakash Pardeshi**
+Role-based access control separates administrative flight management from regular user operations.
 
-GitHub: [aakashpardeshi1342005-crypto](https://github.com/aakashpardeshi1342005-crypto)
+### Admin Demo Access
 
-**Repository:** [Flight Booking Backend API](https://github.com/aakashpardeshi1342005-crypto/flight-booking-backend)
+Admin access is restricted to authorized administrator accounts.
 
----
+For demonstration purposes, recruiters can contact the project author to request temporary Admin access credentials.
 
-*Built to practice REST API development, authentication, database management, automated testing, and containerization.*
-## Demo Admin Credentials
-
-Use the following credentials to test the Admin functionality.
-
-**Live API Documentation:**  
+**Live Swagger Documentation:**  
 https://flight-booking-backend-cc6e.onrender.com/docs
 
 **Admin Login Endpoint:**  
 `POST /users/login`
 
-**Demo Admin Email:**  
-`[admin@gmail.com]`
+**Admin Features:**
+- Create new flights.
+- Update existing flights.
+- Delete flights.
 
-**Demo Admin Password:**  
-`[Admin@12345]`
+### User Demo Access
 
-### Admin Features
-- Create new flights
-- Update existing flights
-- Delete flights
-- Access protected Admin APIs
+Recruiters can create their own User account using:
 
-**Note:** These credentials are for demonstration purposes only. Please do not use them for real transactions.
+`POST /users/register`
+
+After registration, they can log in and test:
+
+- View and search flights.
+- Book flights.
+- Check personal bookings.
+- Cancel their bookings.
+
+## Key Backend Concepts Implemented
+
+- RESTful API architecture.
+- CRUD operations.
+- JWT authentication.
+- Role-based authorization.
+- SQL database modelling.
+- SQLAlchemy ORM.
+- Database transactions.
+- Exception handling.
+- Concurrent booking protection.
+- Seat availability management.
+- Automated API testing.
+- Docker containerization.
+- Backend deployment.
+
+## Author
+
+**Aakash Pardeshi**
+
+**GitHub Profile:**  
+https://github.com/aakashpardeshi1342005-crypto
+
+**Project Repository:**  
+https://github.com/aakashpardeshi1342005-crypto/flight-booking-backend
+
+For project-related queries or Admin demonstration access, please contact the author through GitHub.
+
+---
+
+*Built to demonstrate practical backend development skills using Python, FastAPI, PostgreSQL, SQLAlchemy, JWT authentication, automated testing, and Docker.*
