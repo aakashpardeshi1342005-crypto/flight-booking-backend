@@ -36,7 +36,6 @@ flight_booking/
 ├── app/
 ├── tests/
 ├── Dockerfile
-├── docker-compose.yml
 ├── requirements.txt
 ├── .dockerignore
 ├── create_admin.py
@@ -52,13 +51,13 @@ git clone https://github.com/aakashpardeshi1342005-crypto/flight-booking-backend
 cd flight-booking-backend
 ```
 
-### 2. Create virtual environment
+### 2. Create a virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-### 3. Activate virtual environment
+### 3. Activate the virtual environment
 
 Windows PowerShell:
 
@@ -74,9 +73,9 @@ pip install -r requirements.txt
 
 ### 5. Configure environment variables
 
-Create your local environment configuration and set the required database and JWT variables.
+Configure the required environment variables for your database connection and JWT authentication.
 
-Never commit real passwords, tokens, or secret keys to GitHub.
+Keep your actual `.env` files, database passwords, and secret keys private. Never commit credentials to GitHub.
 
 ## Run the Application
 
@@ -88,11 +87,11 @@ uvicorn app.main:app --reload
 
 After starting the application, open:
 
-**Swagger UI:**
+**Swagger UI**
 
 http://localhost:8000/docs
 
-**ReDoc:**
+**ReDoc**
 
 http://localhost:8000/redoc
 
@@ -104,7 +103,9 @@ python -m pytest tests -v
 
 ## Docker Setup
 
-Configure the required variables in your local `.env.docker` file, then run:
+Configure the required variables in your local `.env.docker` file.
+
+Build and start the application:
 
 ```bash
 docker compose --env-file .env.docker up --build -d
@@ -122,16 +123,18 @@ Stop containers:
 docker compose --env-file .env.docker down
 ```
 
-## Authentication
+## Authentication and Authorization
 
-The API uses JWT-based authentication for protected endpoints and role-based access control for admin operations.
+The API uses JWT-based authentication to protect endpoints and role-based access control to manage administrative operations.
 
 ## Author
 
 **Aakash Pardeshi**
 
-GitHub: https://github.com/aakashpardeshi1342005-crypto
+GitHub: [aakashpardeshi1342005-crypto](https://github.com/aakashpardeshi1342005-crypto)
+
+**Repository:** [Flight Booking Backend API](https://github.com/aakashpardeshi1342005-crypto/flight-booking-backend)
 
 ---
 
-*Built as a backend engineering project to practice REST API development, authentication, database management, testing, and containerization.*
+*Built to practice REST API development, authentication, database management, automated testing, and containerization.*
