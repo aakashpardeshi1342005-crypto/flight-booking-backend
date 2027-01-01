@@ -1,0 +1,14 @@
+app/database.py:28: new blank line at EOF.
+app/models/flight.py:18: trailing whitespace.
+[32m+[m[41m    [m
+app/models/flight.py:18: new blank line at EOF.
+app/routers/concurrency_check.py:20: trailing whitespace.
+[32m+[m[32m    "seats_booked": SEATS_TO_BOOK[m[41m [m
+app/routers/concurrency_check.py:29: trailing whitespace.
+[32m+[m[32m    return response[m[41m  [m
+app/routers/concurrency_check.py:36: trailing whitespace.
+[32m+[m[32m    response_b = future_b.result()[m[41m [m
+app/routers/concurrency_check.py:38: trailing whitespace.
+[32m+[m[41m      [m
+app/routers/concurrency_check.py:37: new blank line at EOF.
+test_concurrency.py:47: new blank line at EOF.
