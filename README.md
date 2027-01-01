@@ -87,12 +87,10 @@ uvicorn app.main:app --reload
 
 After starting the application, open:
 
-**Swagger UI**
-
+**Swagger UI:**  
 http://localhost:8000/docs
 
-**ReDoc**
-
+**ReDoc:**  
 http://localhost:8000/redoc
 
 ## Run Tests
