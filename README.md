@@ -136,3 +136,26 @@ GitHub: [aakashpardeshi1342005-crypto](https://github.com/aakashpardeshi1342005-
 ---
 
 *Built to practice REST API development, authentication, database management, automated testing, and containerization.*
+## Demo Admin Credentials
+
+Use the following credentials to test the Admin functionality.
+
+**Live API Documentation:**  
+https://flight-booking-backend-cc6e.onrender.com/docs
+
+**Admin Login Endpoint:**  
+`POST /users/login`
+
+**Demo Admin Email:**  
+`[admin@gmail.com]`
+
+**Demo Admin Password:**  
+`[Admin@12345]`
+
+### Admin Features
+- Create new flights
+- Update existing flights
+- Delete flights
+- Access protected Admin APIs
+
+**Note:** These credentials are for demonstration purposes only. Please do not use them for real transactions.
