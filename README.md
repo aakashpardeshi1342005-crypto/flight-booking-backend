@@ -1,6 +1,6 @@
 # Flight Booking Backend API
 
-A backend application for managing flight bookings, users, and reservations.
+A RESTful backend application for managing flight bookings, users, and reservations.
 
 ## Tech Stack
 
@@ -9,7 +9,6 @@ A backend application for managing flight bookings, users, and reservations.
 - PostgreSQL
 - SQLAlchemy ORM
 - JWT Authentication
-- Redis
 - Docker
 - Pytest
 
@@ -25,15 +24,47 @@ A backend application for managing flight bookings, users, and reservations.
 - Automated tests
 - Dockerized application
 
-## Run Locally
+## Installation
 
-1. Clone the repository.
-2. Create and activate a virtual environment.
-3. Install dependencies:
+Clone the repository:
+
+```bash
+git clone https://github.com/aakashpardeshi1342005-crypto/flight-booking-backend.git
+cd flight-booking-backend
+```
+
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
+```
+
 ## Run the Application
 
 ```bash
 uvicorn app.main:app --reload
+```
+
+## API Documentation
+
+After starting the application, open:
+
+http://localhost:8000/docs
+
+## Run Tests
+
+```bash
+python -m pytest tests -v
+```
+
+## Docker Setup
+
+Configure your environment variables, then run:
+
+```bash
+docker compose --env-file .env.docker up --build
+```
+
+## Author
+
+Aakash Pardeshi
